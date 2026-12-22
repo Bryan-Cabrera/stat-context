@@ -40,6 +40,12 @@ export async function getPlayer(playerId) {
   return data
 }
 
+export async function getStatSpotlight() {
+  const response = await fetch('/api/statSpotlight')
+  if (!response.ok) throw new Error('Spotlight unavailable')
+  return response.json()
+}
+
 export async function getStatContextTake(playerId) {
   const response = await fetch(`/api/statContextTake?playerId=${playerId}`)
   if (!response.ok) throw new Error('AI summary unavailable')
